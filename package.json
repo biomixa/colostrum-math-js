@@ -1,0 +1,14 @@
+{
+  "name": "colostrum-math",
+  "version": "1.0.0",
+  "description": "Dependency-free label math for colostrum powder: servings per jar, run-out date, cost per serving and cost per gram of IgG.",
+  "main": "index.js",
+  "bin": { "colostrum-math": "bin/colostrum-math.js" },
+  "files": ["index.js", "bin/", "README.md", "LICENSE"],
+  "scripts": { "test": "node test.js" },
+  "keywords": ["colostrum", "bovine-colostrum", "igg", "supplement-label", "nutrition", "serving-size", "calculator", "cost-per-serving"],
+  "homepage": "https://biomixa.com/blogs/news/reading-a-colostrum-label",
+  "author": { "name": "BIOMIXA", "url": "https://biomixa.com/" },
+  "license": "MIT",
+  "engines": { "node": ">=14" }
+}

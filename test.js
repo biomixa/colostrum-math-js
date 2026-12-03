@@ -1,0 +1,16 @@
+'use strict';
+const assert = require('assert');
+const m = require('.');
+assert.strictEqual(m.servingsPerJar(120, 2), 60);
+assert.strictEqual(m.servingsPerJar(100, 3), 33);
+assert.strictEqual(m.runoutDate(120, 2, '2026-12-01'), '2027-01-30');
+assert.strictEqual(m.runoutDate(10, 3, '2024-02-27'), '2024-03-01');
+assert.strictEqual(m.costPerServing(79.99, 120, 2), 1.33);
+assert.strictEqual(m.iggGrams(2, 25), 0.5);
+assert.strictEqual(m.costPerGramIgg(79.99, 120, 25), 2.67);
+assert.strictEqual(m.scoopsFor(2, 0.75), 2.75);
+assert.deepStrictEqual(m.compare([{ name: 'A', price: 60, jarGrams: 100, iggPercent: 20 }, { name: 'B', price: 50, jarGrams: 100, iggPercent: 30 }]).map(r => r.name), ['B', 'A']);
+assert.throws(() => m.servingsPerJar(0, 2), RangeError);
+assert.throws(() => m.iggGrams(2, 140), RangeError);
+assert.throws(() => m.runoutDate(10, 1, '12/01/2026'), RangeError);
+console.log('all tests passed');
